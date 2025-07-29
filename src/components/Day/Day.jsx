@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './Day.css'
+import EventForm from '../EventForm/EventForm';
 
 /**
  * 
@@ -15,14 +16,9 @@ export default function Day({ date, isCurrentMonth, events = [] }) {
         setCurrentEvents(events);
     }, [events]);
 
-
-    const handleSubmit = (event) => {
-        event.preventDefault();
-
-        const newEvent = { _id: Date.now(), title: titleRef.current.value, start: date, end: date };
+    const handleEventAdded = ({ title }) => {
+        const newEvent = { _id: Date.now(), title: title, start: date, end: date };
         setCurrentEvents([...currentEvents, newEvent]);
-
-        setShowForm(false);
     };
 
     return (
@@ -33,10 +29,7 @@ export default function Day({ date, isCurrentMonth, events = [] }) {
             onClick={() => setShowForm(true)}>
             <p>{date.getDate()}</p>
             {currentEvents.length !== 0 && <p>{currentEvents.length} events</p>}
-            {showForm && (<form onSubmit={handleSubmit}>
-                <input type="text" placeholder='enter title' ref={titleRef} />
-                <button>add event</button>
-            </form>)}
+            {showForm && <EventForm onClose={(event) => { setShowForm(false); event.stopPropagation() }} onEventAdded={handleEventAdded} />}
         </div>
     )
 }
