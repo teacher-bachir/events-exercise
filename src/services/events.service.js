@@ -6,3 +6,8 @@ export const getAllEvents = async () => {
     const res = await axios.get(url);
     return res.data;
 };
+
+export const addEvent = async (event) => {
+    const res = await axios.post(url, event);
+    return res.data;
+};

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './Day.css'
 import EventForm from '../EventForm/EventForm';
+import { addEvent } from '../../services/events.service';
 
 /**
  * 
@@ -16,8 +17,8 @@ export default function Day({ date, isCurrentMonth, events = [] }) {
         setCurrentEvents(events);
     }, [events]);
 
-    const handleEventAdded = ({ title }) => {
-        const newEvent = { _id: Date.now(), title: title, start: date, end: date };
+    const handleEventAdded = async ({ title }) => {
+        const newEvent = await addEvent({ title: title, start: date, end: date });
         setCurrentEvents([...currentEvents, newEvent]);
     };
 
@@ -29,7 +30,7 @@ export default function Day({ date, isCurrentMonth, events = [] }) {
             onClick={() => setShowForm(true)}>
             <p>{date.getDate()}</p>
             {currentEvents.length !== 0 && <p>{currentEvents.length} events</p>}
-            {showForm && <EventForm onClose={(event) => { setShowForm(false); event.stopPropagation() }} onEventAdded={handleEventAdded} />}
+            {showForm && <EventForm onClose={() => setShowForm(false)} onEventAdded={handleEventAdded} />}
         </div>
     )
 }

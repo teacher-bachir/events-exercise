@@ -12,7 +12,7 @@ export default function EventForm({ onEventAdded, onClose }) {
     };
 
     return (
-        <div className='event-form' onClick={onClose}>
+        <div className='event-form'>
             <form onSubmit={handleSubmit}>
                 <input type="text" placeholder='enter title' ref={titleRef} />
                 <button>add event</button>
