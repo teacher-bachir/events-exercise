@@ -2,4 +2,20 @@
     border: 1px solid black;
     min-height: 100px;
     min-width: 100px;
+
+    ul.events {
+        list-style: none;
+        padding: unset;
+        margin: auto;
+
+        li {
+            font-size: small;
+            padding: 0 4px;
+            margin: 4px;
+
+            background: dodgerblue;
+            color: white;
+            border-radius: 4px;
+        }
+    }
 }

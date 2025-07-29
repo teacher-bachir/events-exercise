@@ -55,7 +55,7 @@ export default function Calender() {
             for (const key of Object.keys(map)) {
                 const dayIndex = copy.findIndex(d => d.date.toLocaleDateString() === key);
                 if (dayIndex !== -1) {
-                    copy[dayIndex] = { ...copy[dayIndex], events: map[key]}
+                    copy[dayIndex] = { ...copy[dayIndex], events: map[key].map(full => full.event) }
                 }
             }
             setDays(copy);

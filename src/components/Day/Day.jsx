@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Day.css'
 import EventForm from '../EventForm/EventForm';
 import { addEvent } from '../../services/events.service';
@@ -11,10 +11,10 @@ import { addEvent } from '../../services/events.service';
 export default function Day({ date, isCurrentMonth, events = [] }) {
     const [showForm, setShowForm] = useState(false);
     const [currentEvents, setCurrentEvents] = useState([]);
-    const titleRef = useRef();
 
     useEffect(() => {
         setCurrentEvents(events);
+        console.log(events);        
     }, [events]);
 
     const handleEventAdded = async ({ title }) => {
@@ -29,7 +29,10 @@ export default function Day({ date, isCurrentMonth, events = [] }) {
         }}
             onClick={() => setShowForm(true)}>
             <p>{date.getDate()}</p>
-            {currentEvents.length !== 0 && <p>{currentEvents.length} events</p>}
+            {/* {currentEvents.length !== 0 && <p>{currentEvents.length} events</p>} */}
+            {currentEvents.length !== 0 && (
+                <ul className='events'>{currentEvents.map(({ _id, title }) => <li key={_id}>{title}</li>)}</ul>
+            )}
             {showForm && <EventForm onClose={() => setShowForm(false)} onEventAdded={handleEventAdded} />}
         </div>
     )
