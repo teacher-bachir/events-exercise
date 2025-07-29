@@ -23,6 +23,7 @@ export default function Calender() {
         for (let i = firstDate; i <= endDate; i.setDate(i.getDate() + 1)) {
             days.push({
                 date: new Date(i),
+                isCurrentMonth: i.getMonth() === currentMonth,
                 events: []
             });
         }
