@@ -9,16 +9,20 @@ export default function Calender() {
         const days = [];
 
         const now = new Date();
-        const firstDate = new Date(now.getFullYear(), now.getMonth());
-        const endDate = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+        const currentMonth = now.getMonth();
+
+        let firstDate = new Date(now.getFullYear(), currentMonth);
+        firstDate.setDate(firstDate.getDate() - firstDate.getDay());
+
+        let endDate = new Date(now.getFullYear(), currentMonth + 1, 0);
+        endDate.setDate(endDate.getDate() + (6 - endDate.getDay()));
 
         console.log(firstDate);
         console.log(endDate);
 
-        for (let i = firstDate.getDate(); i <= endDate.getDate(); i++) {
+        for (let i = firstDate; i <= endDate; i.setDate(i.getDate() + 1)) {
             days.push({
-                date: new Date(now.getFullYear(), now.getMonth(), i),
-                isCurrentMonth: true,
+                date: new Date(i),
                 events: []
             });
         }
