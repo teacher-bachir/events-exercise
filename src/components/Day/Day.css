@@ -16,6 +16,16 @@
             background: dodgerblue;
             color: white;
             border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+
+            .delete-btn {
+                cursor: pointer;
+                color: red;
+                background: transparent;
+                border: none;
+                padding: unset;
+            }
         }
     }
 }

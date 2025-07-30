@@ -11,3 +11,8 @@ export const addEvent = async (event) => {
     const res = await axios.post(url, event);
     return res.data;
 };
+
+export const deleteEvent = async (eventId) => {
+    const res = await axios.delete(`${url}/${eventId}`);
+    return res.data;
+};
